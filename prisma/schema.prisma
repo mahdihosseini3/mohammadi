@@ -1,0 +1,50 @@
+    // This is your Prisma schema file,
+    // learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+    generator client {
+      provider = "prisma-client-js"
+      // output   = "../app/generated/prisma" // اگر لازم است، نگه دار
+    }
+
+    datasource db {
+      provider = "postgresql" // یا sqlite اگر از آن استفاده می‌کنی
+       url = env("DATABASE_URL") // این خط حذف شود
+    }
+
+model User {
+  id        String   @id @default(cuid())
+  fullName  String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+   model Learn {
+      id        Int      @id @default(autoincrement())
+      name      String?
+      type      String?
+      des       String?
+      createdAt DateTime @default(now())
+    }
+
+       model Learn1 {
+      id        Int      @id @default(autoincrement())
+      name      String?
+      type      String?
+      des       String?
+      createdAt DateTime @default(now())
+    }
+
+    model Post {
+  id      Int    @id @default(autoincrement())
+  title   String
+  content String
+}
+model Course {
+  id          Int      @id @default(autoincrement())
+  title       String
+  teacher     String
+  price       Int
+  description String
+  image       String?   // 👈 اختیاری شد
+  createdAt   DateTime @default(now())
+}
