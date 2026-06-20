@@ -1,29 +1,46 @@
 // app/api/users/route.ts
-import { prisma } from '@/lib/prisma'; // مسیر import را با توجه به ساختار پروژه خودت تنظیم کن
+import { prisma } from '@/lib/prisma';
+import bcrypt from 'bcryptjs';
 import { NextResponse } from 'next/server';
 
 // این تابع برای متد POST است (ساخت کاربر جدید)
 export async function POST(request: Request) {
   try {
-    const body = await request.json(); // دریافت اطلاعات کاربر از بدنه درخواست
+    const body = await request.json();
 
-    // دریافت اطلاعات مورد نیاز از بدنه درخواست
-    const { name, email } = body;
+    const { name, email, password } = body;
 
-    // بررسی اینکه آیا نام و ایمیل ارسال شده‌اند یا نه (اختیاری ولی توصیه می‌شود)
-    if (!name || !email) {
+    if (!name || !email || !password) {
       return NextResponse.json(
-        { error: 'نام و ایمیل الزامی هستند.' },
-        { status: 400 } // Bad Request
+        { error: 'نام، ایمیل و رمز عبور الزامی هستند.' },
+        { status: 400 }
       );
     }
 
-    // ساخت کاربر جدید در دیتابیس با استفاده از Prisma
+    const existingUser = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (existingUser) {
+      return NextResponse.json(
+        { error: 'ایمیل قبلاً ثبت شده است.' },
+        { status: 400 }
+      );
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
     const newUser = await prisma.user.create({
       data: {
         fullName: name,
-        email: email,
-        // createdAt به صورت خودکار با default(now()) تنظیم می‌شود
+        email,
+        password: hashedPassword,
+      },
+      select: {
+        id: true,
+        fullName: true,
+        email: true,
+        createdAt: true,
       },
     });
 
