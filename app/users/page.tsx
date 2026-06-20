@@ -1,7 +1,14 @@
 import { prisma } from "@/lib/prisma";
 
 export default async function UsersPage() {
-  const users = await prisma.user.findMany();
+  const users = await prisma.user.findMany({
+    select: {
+      id: true,
+      fullName: true,
+      email: true,
+      createdAt: true,
+    },
+  });
 
   return (
     <div>
@@ -9,7 +16,7 @@ export default async function UsersPage() {
 
       {users.map((user) => (
         <div key={user.id}>
-          <h3>{user.name}</h3>
+          <h3>{user.fullName}</h3>
           <p>{user.email}</p>
         </div>
       ))}
