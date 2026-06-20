@@ -8,7 +8,7 @@ export async function createUser(formData: FormData) {
 
   await prisma.user.create({
     data: {
-      name,
+      fullName,
       email,
     },
   });

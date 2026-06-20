@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     // ساخت کاربر جدید در دیتابیس با استفاده از Prisma
     const newUser = await prisma.user.create({
       data: {
-        name: name,
+        fullName: name,
         email: email,
         // createdAt به صورت خودکار با default(now()) تنظیم می‌شود
       },
