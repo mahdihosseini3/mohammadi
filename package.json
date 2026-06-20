@@ -13,6 +13,7 @@
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "destr": "^2.0.5",
+    "lightningcss": "latest",
     "next": "16.2.3",
     "postcss": "^8.5.12",
     "prisma": "^6.19.3",
