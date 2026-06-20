@@ -10,9 +10,9 @@
         // تستِ نوشتن (Create)
         const newUser = await prisma.user.create({
           data: {
-            // فرض می‌کنیم فیلدهای `name` و `email` رو در schema.prisma برای مدل User تعریف کردی
-            name: `کاربر تستی ${Date.now()}`, // استفاده از timestamp برای یونیک بودن احتمالی
+            fullName: `کاربر تستی ${Date.now()}`,
             email: `test-${Date.now()}@example.com`,
+            password: 'test-password-not-for-production',
           },
           // select: { id: true, name: true, email: true } // فقط این فیلدها رو برگردون (اختیاری)
         });

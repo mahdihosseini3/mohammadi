@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { createUser } from "/app/actions";
+import { createUser } from "@/app/actions";
 export default function RegisterPage() {
   const router = useRouter();
   
