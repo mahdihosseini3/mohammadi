@@ -1,8 +1,7 @@
 "use server";
 
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import { revalidatePath } from "next/cache";
+import { prisma } from "@/lib/prisma";
 
 export async function createCourse(formData: FormData) {
   const title = formData.get("title") as string;
@@ -24,4 +23,6 @@ export async function createCourse(formData: FormData) {
       image,
     },
   });
+
+  revalidatePath("/");
 }

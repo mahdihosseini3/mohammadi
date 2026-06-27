@@ -1,12 +1,12 @@
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CourseCard from './components/CourseCard';
-import { prisma } from "@/lib/prisma";
+import { getCourses } from "@/lib/getCourses";
 
-export default async  function Home() {
-    const courses = await prisma.course.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const courses = await getCourses();
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
       {/* هدر */}

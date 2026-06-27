@@ -16,17 +16,19 @@ export default function Header() {
           🌍 لیا پلی به سوی موفقیت
         </Link>
 
-        <nav className="hidden md:flex space-x-6 space-x-reverse">
+        <nav className="hidden md:flex space-x-6 space-x-reverse ">
           <Link href="/" className="text-gray-700 hover:text-blue-600 transition">
             خانه
           </Link>
           <Link href="/courses" className="text-gray-700 hover:text-blue-600 transition">
             دوره‌ها
           </Link>
-          <Link href="/about" className="text-gray-700 hover:text-blue-600 transition">
-             درباره ما      
+          <Link href="/about" className="text-gray-700 hover:text-blue-600 transition  ">
+             درباره ما          
           </Link>
-          <Link href="/contact" className="text-gray-700 hover:text-blue-600 transition">
+          
+          <Link href="/contact" className="text-gray-700 hover:text-blue-600 transition px-4 ">
+
             تماس باما
           </Link>
         </nav>
